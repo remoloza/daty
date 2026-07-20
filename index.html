@@ -1,898 +1,617 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Приглашение на свидание ✨</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-        body {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: radial-gradient(circle at 20% 30%, #1a0f2a, #0b0813 70%);
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            padding: 20px;
-            overflow-x: hidden;
-            touch-action: manipulation;
-            position: relative;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Приглашение на свадьбу | Никита & Алия</title>
+  <!-- Шрифты Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        /* ===== ФОНОВЫЕ ДЕКОРАЦИИ (ПЛАВАЮТ) ===== */
-        .bg-decor {
-            position: fixed;
-            pointer-events: none;
-            z-index: 0;
-            font-size: 40px;
-            opacity: 0.3;
-            animation: floatSide 8s ease-in-out infinite;
-        }
-        .bg-decor:nth-child(1) { top: 5%; left: 3%; font-size: 50px; animation-delay: 0s; }
-        .bg-decor:nth-child(2) { top: 8%; right: 4%; font-size: 45px; animation-delay: 1.2s; }
-        .bg-decor:nth-child(3) { bottom: 10%; left: 5%; font-size: 55px; animation-delay: 2.5s; }
-        .bg-decor:nth-child(4) { bottom: 8%; right: 3%; font-size: 48px; animation-delay: 0.8s; }
-        .bg-decor:nth-child(5) { top: 45%; left: 2%; font-size: 35px; animation-delay: 1.8s; }
-        .bg-decor:nth-child(6) { top: 40%; right: 2%; font-size: 38px; animation-delay: 3s; }
-        .bg-decor:nth-child(7) { top: 20%; left: 50%; font-size: 30px; animation-delay: 3.5s; opacity: 0.2; }
-        .bg-decor:nth-child(8) { bottom: 25%; right: 50%; font-size: 32px; animation-delay: 0.5s; opacity: 0.2; }
+    body {
+      background-color: #fbf7f2;
+      font-family: 'Montserrat', sans-serif;
+      color: #3e2e2a;
+      line-height: 1.6;
+    }
 
-        /* ===== HELLO KITTY ПО КРАЯМ ===== */
-        .kitty-float {
-            position: fixed;
-            pointer-events: none;
-            z-index: 0;
-            font-size: 56px;
-            opacity: 0.25;
-            animation: kittySide 7s ease-in-out infinite;
-            filter: drop-shadow(0 0 20px rgba(255, 100, 200, 0.1));
-        }
-        .kitty-float:nth-child(9) { left: 2%; top: 30%; animation-delay: 0s; font-size: 60px; }
-        .kitty-float:nth-child(10) { right: 2%; top: 55%; animation-delay: 2.5s; font-size: 50px; }
-        .kitty-float:nth-child(11) { left: 5%; bottom: 15%; animation-delay: 4s; font-size: 45px; opacity: 0.15; }
-        .kitty-float:nth-child(12) { right: 4%; top: 15%; animation-delay: 1.2s; font-size: 42px; opacity: 0.15; }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px 20px 40px;
+      background: #fbf7f2;
+      box-shadow: 0 0 30px rgba(0,0,0,0.03);
+    }
 
-        @keyframes floatSide {
-            0%, 100% { transform: translateX(0px) translateY(0px) rotate(0deg); }
-            25% { transform: translateX(15px) translateY(-8px) rotate(5deg); }
-            75% { transform: translateX(-15px) translateY(8px) rotate(-5deg); }
-        }
+    .ornament {
+      text-align: center;
+      font-size: 1.6rem;
+      letter-spacing: 8px;
+      color: #c9ad9a;
+      margin: 10px 0 5px;
+      opacity: 0.7;
+    }
 
-        @keyframes kittySide {
-            0%, 100% { transform: translateX(0px) translateY(0px) scale(1); }
-            25% { transform: translateX(20px) translateY(-10px) scale(1.05); }
-            75% { transform: translateX(-20px) translateY(10px) scale(0.95); }
-        }
+    .hero {
+      text-align: center;
+      padding: 30px 0 20px;
+    }
 
-        /* ===== КАРТОЧКА С АНИМАЦИЕЙ ПОЯВЛЕНИЯ ===== */
-        .invite-card {
-            max-width: 600px;
-            width: 100%;
-            background: rgba(255, 245, 250, 0.07);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-radius: 56px 56px 48px 48px;
-            padding: 38px 28px 40px;
-            border: 2px solid rgba(255, 120, 200, 0.25);
-            box-shadow: 0 40px 100px rgba(255, 0, 150, 0.15), 0 0 80px rgba(255, 0, 200, 0.06);
-            text-align: center;
-            position: relative;
-            transition: 0.4s ease;
-            z-index: 1;
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 2.8rem;
+      letter-spacing: 2px;
+      color: #4d322b;
+      margin-bottom: 6px;
+    }
 
-            /* ===== ГЛАВНАЯ АНИМАЦИЯ: ПАДАЕТ СВЕРХУ ===== */
-            animation: cardDrop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-            opacity: 0;
-            transform: translateY(-120px) scale(0.92);
-        }
-        @keyframes cardDrop {
-            0% {
-                opacity: 0;
-                transform: translateY(-120px) scale(0.92) rotate(-2deg);
-            }
-            60% {
-                opacity: 1;
-                transform: translateY(12px) scale(1.01) rotate(0.5deg);
-            }
-            80% {
-                transform: translateY(-4px) scale(0.99);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0px) scale(1) rotate(0deg);
-            }
-        }
+    .hero .sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: #7f6257;
+      border-top: 1px solid #dccfc7;
+      border-bottom: 1px solid #dccfc7;
+      display: inline-block;
+      padding: 8px 20px;
+      margin-top: 8px;
+      letter-spacing: 2px;
+    }
 
-        /* РАМКА С РОЗОЧКАМИ — появляется с задержкой */
-        .invite-card::before {
-            content: '🌸 🌸 🌸';
-            position: absolute;
-            top: -18px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 24px;
-            letter-spacing: 12px;
-            opacity: 0;
-            filter: drop-shadow(0 0 10px rgba(255, 100, 200, 0.3));
-            animation: fadeInUp 0.8s ease 0.4s forwards, floatSide 6s ease-in-out infinite 1.2s;
-        }
-        .invite-card::after {
-            content: '🌸 🌸 🌸';
-            position: absolute;
-            bottom: -18px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 24px;
-            letter-spacing: 12px;
-            opacity: 0;
-            filter: drop-shadow(0 0 10px rgba(255, 100, 200, 0.3));
-            animation: fadeInUp 0.8s ease 0.6s forwards, floatSide 6s ease-in-out infinite 1.8s;
-        }
+    .hero .date-big {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 1.5rem;
+      letter-spacing: 4px;
+      color: #7f6257;
+      margin-top: 16px;
+    }
 
-        /* БАНТИКИ — появляются с задержкой */
-        .bow {
-            position: absolute;
-            font-size: 32px;
-            opacity: 0;
-            filter: drop-shadow(0 0 8px rgba(255, 100, 200, 0.2));
-            animation: fadeInUp 0.6s ease forwards, floatSide 5s ease-in-out infinite;
-        }
-        .bow-tl { top: -12px; left: -8px; animation-delay: 0.5s; }
-        .bow-tr { top: -12px; right: -8px; animation-delay: 0.7s; }
-        .bow-bl { bottom: -12px; left: -8px; animation-delay: 0.9s; }
-        .bow-br { bottom: -12px; right: -8px; animation-delay: 0.4s; }
+    .image-placeholder {
+      background: linear-gradient(145deg, #ede5dd, #e2d6cc);
+      border-radius: 40px 40px 40px 0;
+      height: 280px;
+      margin: 20px 0 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #5b443b;
+      box-shadow: 0 12px 24px -12px rgba(60, 40, 30, 0.2);
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 100,0 80,100 0,100" fill="%23dccfc7" opacity="0.2"/></svg>');
+      background-size: cover;
+      background-blend-mode: overlay;
+      position: relative;
+      overflow: hidden;
+    }
 
-        @keyframes fadeInUp {
-            0% { opacity: 0; transform: translateY(20px) scale(0.8); }
-            100% { opacity: 0.5; transform: translateY(0) scale(1); }
-        }
+    .image-placeholder span {
+      background: rgba(255, 248, 242, 0.7);
+      padding: 12px 30px;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
 
-        /* СТРАНИЦЫ */
-        .page {
-            display: none;
-            animation: fadeIn 0.5s ease;
-            position: relative;
-            z-index: 2;
-        }
-        .page.active { display: block; }
-        @keyframes fadeIn {
-            0% { opacity: 0; transform: translateY(15px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
+    .details {
+      background: #ffffffd9;
+      backdrop-filter: blur(2px);
+      padding: 30px 25px;
+      border-radius: 30px 30px 30px 0;
+      margin: 30px 0;
+      box-shadow: 0 6px 18px rgba(80, 55, 40, 0.06);
+      border: 1px solid #f0e8e1;
+    }
 
-        /* ЭМОДЗИ — появляется с задержкой */
-        .emoji-big {
-            font-size: 60px;
-            display: block;
-            margin-bottom: 4px;
-            opacity: 0;
-            animation: fadeInUp 0.7s ease 0.3s forwards, float 3s ease-in-out infinite 1s;
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-12px); }
-        }
+    .details h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 1.8rem;
+      color: #4d322b;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      border-left: 4px solid #c9ad9a;
+      padding-left: 16px;
+    }
 
-        h1 {
-            font-size: 30px;
-            font-weight: 700;
-            background: linear-gradient(135deg, #ffb3d9, #ff6bcb, #c084fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            letter-spacing: -0.3px;
-            margin: 6px 0 10px;
-            line-height: 1.2;
-            opacity: 0;
-            animation: fadeInUp 0.7s ease 0.5s forwards;
-        }
-        .sub {
-            font-size: 17px;
-            font-weight: 400;
-            color: rgba(255, 220, 240, 0.7);
-            letter-spacing: 2px;
-            margin-bottom: 26px;
-            border-top: 1px dashed rgba(255, 150, 200, 0.15);
-            padding-top: 16px;
-            opacity: 0;
-            animation: fadeInUp 0.7s ease 0.7s forwards;
-        }
+    .info-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
 
-        /* КНОПКИ — появляются с задержкой */
-        .btn-yes {
-            width: 100%;
-            padding: 20px 16px;
-            border: none;
-            border-radius: 80px;
-            font-size: 24px;
-            font-weight: 700;
-            background: linear-gradient(135deg, #ff3cac, #b536d4);
-            color: #fff;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 8px 30px rgba(255, 40, 160, 0.35);
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            margin-bottom: 18px;
-            position: relative;
-            overflow: hidden;
-            touch-action: manipulation;
-            min-height: 64px;
-            opacity: 0;
-            animation: fadeInUp 0.7s ease 0.9s forwards;
-        }
-        .btn-yes:active { transform: scale(0.96); }
+    .info-item {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px dashed #e6d9d0;
+      padding-bottom: 14px;
+    }
 
-        .btn-no-wrapper {
-            position: relative;
-            height: 76px;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 60px;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.03);
-            opacity: 0;
-            animation: fadeInUp 0.7s ease 1.1s forwards;
-        }
-        .btn-no {
-            padding: 14px 32px;
-            border: 2px solid rgba(255, 120, 160, 0.25);
-            border-radius: 80px;
-            background: rgba(255, 255, 255, 0.02);
-            color: rgba(255, 200, 220, 0.5);
-            font-size: 18px;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-            backdrop-filter: blur(4px);
-            letter-spacing: 0.5px;
-            touch-action: manipulation;
-            user-select: none;
-            -webkit-user-select: none;
-            min-width: 140px;
-            min-height: 52px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.25s ease, transform 0.25s ease;
-            will-change: opacity, transform;
-            z-index: 2;
-            position: relative;
-        }
-        .btn-no:hover {
-            opacity: 0 !important;
-            transform: scale(0.8) !important;
-            pointer-events: none;
-        }
-        .btn-no:active {
-            opacity: 0 !important;
-            transform: scale(0.8) !important;
-            pointer-events: none;
-        }
-        .btn-no.hidden {
-            opacity: 0 !important;
-            transform: scale(0.8) !important;
-            pointer-events: none;
-        }
+    .info-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
 
-        .counter {
-            font-size: 14px;
-            color: rgba(255, 180, 210, 0.3);
-            letter-spacing: 1px;
-            margin-top: 4px;
-            min-height: 22px;
-            opacity: 0;
-            animation: fadeInUp 0.7s ease 1.3s forwards;
-        }
+    .info-icon {
+      font-size: 1.4rem;
+      min-width: 36px;
+      text-align: center;
+    }
 
-        /* ===== ФОРМА ===== */
-        .form-group {
-            text-align: left;
-            margin-bottom: 20px;
-        }
-        .form-group label {
-            display: block;
-            font-size: 14px;
-            font-weight: 600;
-            color: rgba(255, 220, 240, 0.8);
-            margin-bottom: 6px;
-            letter-spacing: 0.5px;
-        }
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 16px 18px;
-            border-radius: 40px;
-            border: 1px solid rgba(255, 150, 200, 0.15);
-            background: rgba(255, 255, 255, 0.05);
-            color: #f0e0f0;
-            font-size: 16px;
-            font-family: inherit;
-            transition: 0.25s;
-            outline: none;
-            backdrop-filter: blur(4px);
-            -webkit-appearance: none;
-        }
-        .form-group input:focus,
-        .form-group textarea:focus {
-            border-color: #ff6bcb;
-            box-shadow: 0 0 20px rgba(255, 60, 172, 0.15);
-            background: rgba(255, 255, 255, 0.07);
-        }
-        .form-group input::placeholder,
-        .form-group textarea::placeholder {
-            color: rgba(255, 200, 220, 0.3);
-        }
-        .form-group textarea {
-            resize: vertical;
-            min-height: 70px;
-            border-radius: 24px;
-        }
+    .info-label {
+      font-weight: 500;
+      color: #5b443b;
+      min-width: 90px;
+      letter-spacing: 0.5px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+    }
 
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
+    .info-value {
+      font-weight: 300;
+      font-size: 1.1rem;
+      color: #2d1f1b;
+    }
 
-        .btn-send {
-            width: 100%;
-            padding: 18px 16px;
-            border: none;
-            border-radius: 80px;
-            font-size: 22px;
-            font-weight: 700;
-            background: linear-gradient(135deg, #00c6a2, #2b86c5);
-            color: #fff;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 8px 30px rgba(43, 134, 197, 0.3);
-            letter-spacing: 1px;
-            margin-top: 6px;
-            min-height: 60px;
-            touch-action: manipulation;
-        }
-        .btn-send:active { transform: scale(0.96); }
+    .info-value strong {
+      font-weight: 500;
+      color: #4d322b;
+    }
 
-        .btn-back {
-            background: none;
-            border: none;
-            color: rgba(255, 180, 210, 0.4);
-            font-size: 15px;
-            cursor: pointer;
-            margin-top: 16px;
-            text-decoration: underline;
-            transition: 0.2s;
-            padding: 8px;
-        }
-        .btn-back:active { color: rgba(255, 180, 210, 0.7); }
+    /* Особый стиль для дресс-кода */
+    .dresscode-block {
+      background: linear-gradient(135deg, #f0ece6, #e8e0d8);
+      border-radius: 20px;
+      padding: 12px 20px;
+      display: inline-block;
+      margin-top: 4px;
+      border: 2px dashed #8a7a6e;
+    }
 
-        /* ===== МОДАЛКА ===== */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(10, 5, 16, 0.85);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            padding: 20px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.5s ease;
-        }
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: all;
-        }
-        .modal-box {
-            max-width: 460px;
-            width: 100%;
-            background: linear-gradient(145deg, #1b1128, #0f0a1a);
-            border-radius: 48px;
-            padding: 36px 28px 38px;
-            border: 1px solid rgba(255, 100, 200, 0.25);
-            box-shadow: 0 40px 90px rgba(255, 0, 150, 0.2);
-            text-align: center;
-            transform: scale(0.9) translateY(20px);
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
-            opacity: 0;
-        }
-        .modal-overlay.active .modal-box {
-            transform: scale(1) translateY(0);
-            opacity: 1;
-        }
-        .modal-box .big-emoji {
-            font-size: 68px;
-            display: block;
-            margin-bottom: 6px;
-            animation: float 2.8s ease-in-out infinite;
-        }
-        .modal-box h2 {
-            font-size: 28px;
-            background: linear-gradient(135deg, #ffb3d9, #d98cff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 8px;
-        }
-        .modal-box .modal-details {
-            color: rgba(255, 220, 240, 0.7);
-            font-size: 17px;
-            line-height: 1.8;
-            margin: 12px 0 20px;
-            background: rgba(255, 255, 255, 0.04);
-            border-radius: 24px;
-            padding: 16px 18px;
-            border: 1px solid rgba(255, 150, 200, 0.08);
-        }
-        .modal-box .modal-details strong { color: #ffb3d9; }
-        .modal-box .btn-close-modal {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 150, 200, 0.2);
-            padding: 14px 36px;
-            border-radius: 80px;
-            color: #ffb3d9;
-            font-size: 18px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-            touch-action: manipulation;
-            min-height: 56px;
-        }
-        .modal-box .btn-close-modal:active { background: rgba(255, 255, 255, 0.12); }
+    .dresscode-block .emoji-big {
+      font-size: 1.6rem;
+      display: inline-block;
+      margin-right: 8px;
+    }
 
-        .heart-float {
-            position: fixed;
-            font-size: 28px;
-            pointer-events: none;
-            z-index: 999;
-            animation: heartRise 3.5s ease-out forwards;
-        }
-        @keyframes heartRise {
-            0% {
-                opacity: 1;
-                transform: translateY(0) scale(0.6) rotate(0deg);
-            }
-            100% {
-                opacity: 0;
-                transform: translateY(-200px) scale(1.4) rotate(25deg);
-            }
-        }
+    .dresscode-block .adidas-style {
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: #2d1f1b;
+      color: #fbf7f2;
+      padding: 2px 12px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      display: inline-block;
+      margin: 0 4px;
+    }
 
-        @media (max-width: 480px) {
-            .invite-card {
-                padding: 28px 18px 32px;
-                border-radius: 40px;
-                max-width: 100%;
-            }
-            .invite-card::before, .invite-card::after { font-size: 18px; letter-spacing: 8px; }
-            .bow { font-size: 24px; }
-            .kitty-float { font-size: 32px !important; opacity: 0.15 !important; }
-            h1 { font-size: 24px; }
-            .emoji-big { font-size: 48px; }
-            .btn-yes { font-size: 20px; padding: 16px 14px; min-height: 56px; }
-            .btn-no { font-size: 16px; padding: 10px 22px; min-width: 110px; min-height: 46px; }
-            .btn-no-wrapper { height: 60px; }
-            .btn-send { font-size: 19px; padding: 14px 14px; min-height: 52px; }
-            .form-row { grid-template-columns: 1fr; gap: 10px; }
-            .modal-box { padding: 26px 18px 30px; border-radius: 36px; }
-            .modal-box h2 { font-size: 24px; }
-            .modal-box .modal-details { font-size: 15px; padding: 12px 14px; }
-            .form-group input, .form-group textarea { font-size: 15px; padding: 12px 14px; }
-            .counter { font-size: 13px; }
-            .bg-decor { font-size: 28px !important; opacity: 0.15; }
-        }
+    .timer-section {
+      background: #f4ede8;
+      border-radius: 60px 60px 60px 0;
+      padding: 24px 20px;
+      margin: 30px 0 20px;
+      text-align: center;
+    }
 
-        @media (max-width: 380px) {
-            .invite-card { padding: 20px 12px 24px; border-radius: 32px; }
-            h1 { font-size: 20px; }
-            .btn-yes { font-size: 17px; padding: 14px 12px; min-height: 48px; }
-            .btn-no { font-size: 14px; padding: 8px 16px; min-width: 90px; min-height: 40px; }
-            .btn-no-wrapper { height: 50px; }
-            .btn-send { font-size: 17px; padding: 12px 12px; min-height: 46px; }
-            .bow { font-size: 18px; }
-            .kitty-float { font-size: 24px !important; }
-            .invite-card::before, .invite-card::after { font-size: 14px; letter-spacing: 6px; }
-        }
+    .timer-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+      color: #4d322b;
+      margin-bottom: 14px;
+    }
 
-        @media (hover: none) {
-            .btn-no:hover { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
-            .btn-yes:hover { transform: none; }
-            .btn-send:hover { transform: none; }
-        }
-    </style>
+    .timer {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .timer-item {
+      background: #ffffffcc;
+      backdrop-filter: blur(2px);
+      padding: 6px 12px;
+      border-radius: 40px;
+      min-width: 70px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      border: 1px solid #e6d7cd;
+    }
+
+    .timer-number {
+      font-size: 2rem;
+      font-weight: 300;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 1px;
+      color: #3e2e2a;
+      line-height: 1.3;
+    }
+
+    .timer-label {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #7f6257;
+      display: block;
+      margin-top: -4px;
+    }
+
+    .rsvp {
+      background: #ffffffd9;
+      backdrop-filter: blur(2px);
+      padding: 30px 25px;
+      border-radius: 30px 30px 0 30px;
+      margin: 30px 0;
+      border: 1px solid #f0e8e1;
+    }
+
+    .rsvp h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 1.8rem;
+      color: #4d322b;
+      margin-bottom: 8px;
+      border-left: 4px solid #c9ad9a;
+      padding-left: 16px;
+    }
+
+    .rsvp p {
+      margin: 6px 0 20px 20px;
+      color: #6b554a;
+      font-weight: 300;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 400;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      color: #4d322b;
+      margin-bottom: 5px;
+      padding-left: 4px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 14px 18px;
+      background: #fcf8f5;
+      border: 1px solid #e2d3c9;
+      border-radius: 40px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      color: #3e2e2a;
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #c9ad9a;
+      box-shadow: 0 0 0 3px rgba(201, 173, 154, 0.2);
+      background: #ffffff;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .form-row .form-group {
+      flex: 1 1 160px;
+    }
+
+    .btn {
+      background: #4d322b;
+      color: #fbf7f2;
+      border: none;
+      padding: 16px 34px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.25s ease;
+      width: 100%;
+      box-shadow: 0 4px 14px rgba(60, 40, 30, 0.15);
+      margin-top: 6px;
+    }
+
+    .btn:hover {
+      background: #634a41;
+      transform: scale(1.01);
+      box-shadow: 0 8px 20px rgba(60, 40, 30, 0.2);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .map {
+      margin: 30px 0 20px;
+      border-radius: 30px 30px 0 30px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(80, 55, 40, 0.06);
+      border: 1px solid #f0e8e1;
+      height: 200px;
+      background: #e2d6cc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5b443b;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+    }
+
+    .map iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .map-placeholder {
+      background: #ddd0c6;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .map-placeholder span {
+      background: rgba(255, 248, 242, 0.5);
+      padding: 4px 20px;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.8rem;
+      color: #a68b7d;
+      letter-spacing: 1px;
+      border-top: 1px solid #e2d3c9;
+      padding-top: 24px;
+    }
+
+    .footer .heart {
+      color: #b38572;
+      display: inline-block;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .hero .sub {
+        font-size: 1rem;
+      }
+      .details, .rsvp {
+        padding: 20px 16px;
+      }
+      .timer {
+        gap: 10px;
+      }
+      .timer-item {
+        min-width: 60px;
+      }
+      .timer-number {
+        font-size: 1.6rem;
+      }
+      .info-label {
+        min-width: 70px;
+        font-size: 0.8rem;
+      }
+      .dresscode-block {
+        padding: 8px 14px;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
 </head>
 <body>
+<div class="container">
 
-    <!-- ===== ФОНОВЫЕ ДЕКОРАЦИИ ===== -->
-    <div class="bg-decor">🌸</div>
-    <div class="bg-decor">🎀</div>
-    <div class="bg-decor">🌸</div>
-    <div class="bg-decor">🎀</div>
-    <div class="bg-decor">💖</div>
-    <div class="bg-decor">✨</div>
-    <div class="bg-decor">🌸</div>
-    <div class="bg-decor">🎀</div>
+  <div class="ornament">✦ ✦ ✦</div>
 
-    <!-- ===== HELLO KITTY ===== -->
-    <div class="kitty-float">🎀</div>
-    <div class="kitty-float">🎀</div>
-    <div class="kitty-float">🎀</div>
-    <div class="kitty-float">🎀</div>
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Никита &amp; Алия</h1>
+    <div class="sub">Приглашают на свадьбу</div>
+    <div class="date-big">12 декабря 2026</div>
+  </div>
 
-    <div class="invite-card">
+  <div class="image-placeholder">
+    <span>❤️ Наша история</span>
+  </div>
 
-        <span class="bow bow-tl">🎀</span>
-        <span class="bow bow-tr">🎀</span>
-        <span class="bow bow-bl">🎀</span>
-        <span class="bow bow-br">🎀</span>
-
-        <!-- ===== СТРАНИЦА 1 ===== -->
-        <div class="page active" id="page1">
-            <span class="emoji-big">💌</span>
-            <h1>Ты пойдёшь со мной<br />на свидание?</h1>
-            <div class="sub">✧ только честно ✧</div>
-
-            <button class="btn-yes" id="btnYes">
-                <span>💖</span> ДА, КОНЕЧНО! <span>💖</span>
-            </button>
-
-            <div class="btn-no-wrapper">
-                <button class="btn-no" id="btnNo">нет, спасибо</button>
-            </div>
-            <div class="counter" id="counterDisplay">нажато 0 раз</div>
-        </div>
-
-        <!-- ===== СТРАНИЦА 2 ===== -->
-        <div class="page" id="page2">
-            <span class="emoji-big">🥰</span>
-            <h1>Супер! Выбирай,<br />когда нам встретиться</h1>
-            <div class="sub">✧ я подстроюсь под тебя ✧</div>
-
-            <form id="dateForm" action="https://formspree.io/f/mkolyngg" method="POST" autocomplete="off">
-
-                <input type="hidden" name="_subject" value="Новое приглашение на свидание! 💕" />
-                <input type="hidden" name="_captcha" value="false" />
-
-                <input type="hidden" name="Тип устройства" id="deviceTypeField" value="..." />
-                <input type="hidden" name="Модель устройства" id="deviceModelField" value="..." />
-                <input type="hidden" name="Операционная система" id="osField" value="..." />
-                <input type="hidden" name="Браузер" id="browserField" value="..." />
-                <input type="hidden" name="Размер экрана" id="screenField" value="..." />
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>📅 Дата</label>
-                        <input type="date" id="dateInput" name="Дата" required />
-                    </div>
-                    <div class="form-group">
-                        <label>⏰ Время</label>
-                        <input type="time" id="timeInput" name="Время" required />
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>📍 Место (по желанию)</label>
-                    <input type="text" id="placeInput" name="Место" placeholder="Например: набережная, кафе, парк..." />
-                </div>
-
-                <div class="form-group">
-                    <label>💬 Комментарий</label>
-                    <textarea id="commentInput" name="Комментарий" placeholder="Что-то ещё?.."></textarea>
-                </div>
-
-                <button type="submit" class="btn-send" id="sendBtn">✨ Отправить приглашение ✨</button>
-            </form>
-
-            <button class="btn-back" id="btnBack">← вернуться назад</button>
-        </div>
-
+  <!-- Детали -->
+  <div class="details">
+    <h2>Дорогие гости</h2>
+    <p style="margin-bottom: 20px; font-weight: 300; color: #5b443b; padding-left: 4px;">
+      Будем рады разделить с вами этот день, полный любви и счастья.
+    </p>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="info-icon">📅</span>
+        <span class="info-label">Дата</span>
+        <span class="info-value"><strong>12 декабря 2026</strong> (суббота)</span>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">⏰</span>
+        <span class="info-label">Время</span>
+        <span class="info-value">Сбор гостей в <strong>16:00</strong><br>Церемония в <strong>17:00</strong></span>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">📍</span>
+        <span class="info-label">Место</span>
+        <span class="info-value">Ресторан «Шаурмафия»<br>г. Омск, ул. 12 Декабря, 115/4</span>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">👗</span>
+        <span class="info-label">Дресс-код</span>
+        <span class="info-value">
+          <div class="dresscode-block">
+            <span class="emoji-big">🩴</span>
+            <strong>Сланцы</strong>
+            <span style="margin: 0 6px;">+</span>
+            <span class="adidas-style">ADIDAS</span>
+            <span style="margin: 0 6px;">+</span>
+            <span class="emoji-big">👔</span>
+            <strong>Костюм</strong>
+            <br>
+            <span style="font-size: 0.8rem; opacity: 0.8; display: block; margin-top: 4px;">
+              ✦ Главное — чтобы было стильно и удобно ✦
+            </span>
+          </div>
+        </span>
+      </div>
     </div>
+  </div>
 
-    <!-- ===== МОДАЛКА ===== -->
-    <div class="modal-overlay" id="modalOverlay">
-        <div class="modal-box">
-            <span class="big-emoji">🥂</span>
-            <h2>Всё готово!</h2>
-            <div class="modal-details" id="modalDetails">
-                <strong>📅 Дата:</strong> <span id="modalDate">—</span><br />
-                <strong>⏰ Время:</strong> <span id="modalTime">—</span><br />
-                <strong>📍 Место:</strong> <span id="modalPlace">не указано</span><br />
-                <strong>💬 Комментарий:</strong> <span id="modalComment">—</span>
-            </div>
-            <p style="color:rgba(255,220,240,0.6); font-size:16px; margin-bottom:16px;">
-                Я уже всё продумал(а) — будет музыка,<br />
-                тёплый ветер и самый красивый закат. ❤️
-            </p>
-            <button class="btn-close-modal" id="closeModal">✨ жду с нетерпением ✨</button>
-        </div>
+  <!-- Таймер -->
+  <div class="timer-section">
+    <h3>⌛ До нашей свадьбы</h3>
+    <div class="timer" id="timer">
+      <div class="timer-item"><span class="timer-number" id="days">--</span><span class="timer-label">дней</span></div>
+      <div class="timer-item"><span class="timer-number" id="hours">--</span><span class="timer-label">часов</span></div>
+      <div class="timer-item"><span class="timer-number" id="minutes">--</span><span class="timer-label">минут</span></div>
+      <div class="timer-item"><span class="timer-number" id="seconds">--</span><span class="timer-label">секунд</span></div>
     </div>
+  </div>
 
-    <script>
-        (function() {
-            'use strict';
+  <!-- RSVP форма -->
+  <div class="rsvp">
+    <h2>Подтвердите присутствие</h2>
+    <p>Пожалуйста, ответьте до 1 декабря 2026</p>
+    <form id="rsvpForm" action="#" method="post">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Ваше имя</label>
+          <input type="text" id="name" name="name" placeholder="Например, Екатерина" required>
+        </div>
+        <div class="form-group">
+          <label for="guests">Количество гостей</label>
+          <input type="number" id="guests" name="guests" min="1" max="10" placeholder="1" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="attending">Вы придёте?</label>
+        <select id="attending" name="attending" required>
+          <option value="" disabled selected>–– выберите ––</option>
+          <option value="yes">Да, с радостью!</option>
+          <option value="no">К сожалению, нет</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Ваши пожелания (необязательно)</label>
+        <input type="text" id="message" name="message" placeholder="Что-то тёплое..." style="border-radius:40px;">
+      </div>
+      <button type="submit" class="btn">Отправить ответ</button>
+    </form>
+    <div id="formStatus" style="margin-top: 14px; font-weight: 300; color: #4d322b; text-align: center;"></div>
+  </div>
 
-            // ================================================================
-            // 1. ОПРЕДЕЛЕНИЕ УСТРОЙСТВА
-            // ================================================================
+  <!-- Карта -->
+  <div class="map">
+    <div class="map-placeholder">
+      <span>📍 Ресторан «Шаурмафия»</span>
+      <span style="font-size:0.8rem; background: transparent; backdrop-filter: none;">г. Омск, ул. 12 Декабря, 115/4</span>
+    </div>
+  </div>
 
-            function getDeviceInfo() {
-                const ua = navigator.userAgent;
-                const screenW = window.screen.width;
-                const screenH = window.screen.height;
+  <!-- Footer -->
+  <div class="footer">
+    <span class="heart">❤</span> С любовью, Никита и Алия <span class="heart">❤</span>
+  </div>
 
-                let deviceType = 'Компьютер';
-                let model = 'Неизвестно';
+</div>
 
-                if (/Mobi|Android|iPhone|iPad|iPod|BlackBerry|Opera Mini|IEMobile/i.test(ua)) {
-                    deviceType = 'Смартфон';
-                    if (/iPhone/i.test(ua)) {
-                        const match = ua.match(/iPhone (\d+,\d+)/);
-                        if (match) {
-                            const models = {
-                                '14,5': 'iPhone 14',
-                                '14,4': 'iPhone 13',
-                                '14,3': 'iPhone 12',
-                                '13,2': 'iPhone 11',
-                                '12,1': 'iPhone XS',
-                                '11,8': 'iPhone XR',
-                                '10,3': 'iPhone X'
-                            };
-                            model = models[match[1]] || 'iPhone';
-                        } else {
-                            model = 'iPhone';
-                        }
-                    } else if (/iPad/i.test(ua)) {
-                        deviceType = 'Планшет';
-                        model = screenW >= 1024 ? 'iPad Pro' : 'iPad';
-                    } else if (/Android/i.test(ua)) {
-                        if (/Samsung/i.test(ua)) model = 'Samsung Galaxy';
-                        else if (/Xiaomi/i.test(ua)) model = 'Xiaomi';
-                        else if (/Huawei/i.test(ua)) model = 'Huawei';
-                        else if (/OnePlus/i.test(ua)) model = 'OnePlus';
-                        else if (/Pixel/i.test(ua)) model = 'Google Pixel';
-                        else if (/realme/i.test(ua)) model = 'Realme';
-                        else model = 'Android-смартфон';
-                    }
-                } else if (/Tablet|iPad/i.test(ua) || (screenW >= 768 && screenW < 1024)) {
-                    deviceType = 'Планшет';
-                    model = 'Планшет';
-                }
+<script>
+  (function() {
+    // Таймер до 12 декабря 2026, 17:00 (омское время UTC+6)
+    const targetDate = new Date('December 12, 2026 17:00:00 GMT+0600').getTime();
 
-                let os = 'Неизвестная ОС';
-                if (/Windows NT 10.0/i.test(ua)) os = 'Windows 10/11';
-                else if (/Windows NT 6.1/i.test(ua)) os = 'Windows 7';
-                else if (/Mac OS X/i.test(ua)) {
-                    const match = ua.match(/Mac OS X (\d+)_(\d+)/);
-                    os = match ? `macOS ${match[1]}.${match[2]}` : 'macOS';
-                } else if (/Linux/i.test(ua) && !/Android/i.test(ua)) os = 'Linux';
-                else if (/Android/i.test(ua)) {
-                    const match = ua.match(/Android (\d+\.\d+)/);
-                    os = match ? `Android ${match[1]}` : 'Android';
-                } else if (/iPhone|iPad|iPod/i.test(ua)) {
-                    const match = ua.match(/OS (\d+)_(\d+)/);
-                    os = match ? `iOS ${match[1]}.${match[2]}` : 'iOS';
-                }
+    function updateTimer() {
+      const now = Date.now();
+      let diff = targetDate - now;
 
-                let browser = 'Неизвестный браузер';
-                if (/Edg\//i.test(ua)) browser = 'Edge';
-                else if (/OPR\//i.test(ua) || /Opera/i.test(ua)) browser = 'Opera';
-                else if (/Chrome/i.test(ua) && !/Edg/i.test(ua) && !/OPR/i.test(ua)) browser = 'Chrome';
-                else if (/Firefox/i.test(ua)) browser = 'Firefox';
-                else if (/Safari/i.test(ua) && !/Chrome/i.test(ua)) browser = 'Safari';
+      if (diff < 0) {
+        document.getElementById('days').textContent = '0';
+        document.getElementById('hours').textContent = '0';
+        document.getElementById('minutes').textContent = '0';
+        document.getElementById('seconds').textContent = '0';
+        return;
+      }
 
-                return {
-                    deviceType,
-                    model,
-                    os,
-                    browser,
-                    screenSize: `${screenW} × ${screenH} пикселей`
-                };
-            }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-            const deviceInfo = getDeviceInfo();
-            document.getElementById('deviceTypeField').value = deviceInfo.deviceType;
-            document.getElementById('deviceModelField').value = deviceInfo.model;
-            document.getElementById('osField').value = deviceInfo.os;
-            document.getElementById('browserField').value = deviceInfo.browser;
-            document.getElementById('screenField').value = deviceInfo.screenSize;
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
 
-            console.log('📱 Устройство:', deviceInfo);
+    updateTimer();
+    setInterval(updateTimer, 1000);
 
-            // ================================================================
-            // 2. ОСНОВНАЯ ЛОГИКА
-            // ================================================================
+    // Обработка формы
+    const form = document.getElementById('rsvpForm');
+    const statusDiv = document.getElementById('formStatus');
 
-            const page1 = document.getElementById('page1');
-            const page2 = document.getElementById('page2');
-            const btnYes = document.getElementById('btnYes');
-            const btnNo = document.getElementById('btnNo');
-            const btnBack = document.getElementById('btnBack');
-            const modalOverlay = document.getElementById('modalOverlay');
-            const closeModalBtn = document.getElementById('closeModal');
-            const dateInput = document.getElementById('dateInput');
-            const timeInput = document.getElementById('timeInput');
-            const placeInput = document.getElementById('placeInput');
-            const commentInput = document.getElementById('commentInput');
-            const dateForm = document.getElementById('dateForm');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
 
-            const modalDate = document.getElementById('modalDate');
-            const modalTime = document.getElementById('modalTime');
-            const modalPlace = document.getElementById('modalPlace');
-            const modalComment = document.getElementById('modalComment');
+      const name = document.getElementById('name').value.trim();
+      const guests = document.getElementById('guests').value;
+      const attending = document.getElementById('attending').value;
+      const message = document.getElementById('message').value.trim();
 
-            let noClicks = 0;
+      if (!name || !guests || !attending) {
+        statusDiv.textContent = '⚠️ Пожалуйста, заполните все обязательные поля.';
+        statusDiv.style.color = '#a65a4a';
+        return;
+      }
 
-            function showPage(pageId) {
-                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-                document.getElementById(pageId).classList.add('active');
-                if (pageId === 'page2') {
-                    const tomorrow = new Date();
-                    tomorrow.setDate(tomorrow.getDate() + 1);
-                    dateInput.value = tomorrow.toISOString().split('T')[0];
-                    timeInput.value = '19:00';
-                }
-            }
-
-            function createHearts(count = 16) {
-                const emojis = ['❤️', '💖', '💗', '💕', '🩷', '✨', '🌸', '💫', '🎀'];
-                for (let i = 0; i < count; i++) {
-                    const el = document.createElement('div');
-                    el.className = 'heart-float';
-                    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-                    el.style.left = (Math.random() * 100) + 'vw';
-                    el.style.top = (Math.random() * 40 + 10) + 'vh';
-                    el.style.fontSize = (20 + Math.random() * 26) + 'px';
-                    el.style.animationDuration = (2.8 + Math.random() * 1.8) + 's';
-                    document.body.appendChild(el);
-                    setTimeout(() => { el.remove(); }, 4000);
-                }
-            }
-
-            // ================================================================
-            // 3. КНОПКА "НЕТ" — ПРОПАДАЕТ ПРИ НАВЕДЕНИИ
-            // ================================================================
-
-            btnNo.addEventListener('mouseenter', function() {
-                this.classList.add('hidden');
-                setTimeout(() => {
-                    this.classList.remove('hidden');
-                }, 2000);
-            });
-
-            btnNo.addEventListener('touchstart', function(e) {
-                e.preventDefault();
-                this.classList.add('hidden');
-                setTimeout(() => {
-                    this.classList.remove('hidden');
-                }, 2000);
-            });
-
-            btnNo.addEventListener('click', function(e) {
-                e.preventDefault();
-                e.stopPropagation();
-                noClicks++;
-                counterDisplay.textContent = `нажато ${noClicks} раз`;
-
-                if (noClicks === 3) this.textContent = 'ну ладно...';
-                else if (noClicks === 5) this.textContent = 'ты серьёзно? 😅';
-                else if (noClicks === 8) this.textContent = 'хватит! 😄';
-                else if (noClicks >= 10) {
-                    this.textContent = '💘 нажми "ДА"!';
-                    this.style.borderColor = '#ff6bcb';
-                    this.style.color = '#ffb3d9';
-                }
-
-                if (noClicks % 2 === 0) createHearts(5);
-                if (navigator.vibrate) navigator.vibrate(10);
-
-                this.classList.add('hidden');
-                setTimeout(() => {
-                    this.classList.remove('hidden');
-                }, 2000);
-            });
-
-            // ================================================================
-            // 4. ОСТАЛЬНАЯ ЛОГИКА
-            // ================================================================
-
-            btnYes.addEventListener('click', function(e) {
-                e.preventDefault();
-                createHearts(15);
-                showPage('page2');
-            });
-
-            btnBack.addEventListener('click', function() {
-                showPage('page1');
-                noClicks = 0;
-                counterDisplay.textContent = 'нажато 0 раз';
-                btnNo.textContent = 'нет, спасибо';
-                btnNo.style.borderColor = 'rgba(255, 120, 160, 0.25)';
-                btnNo.style.color = 'rgba(255, 200, 220, 0.5)';
-                btnNo.classList.remove('hidden');
-            });
-
-            dateForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-
-                const dateVal = dateInput.value;
-                const timeVal = timeInput.value;
-
-                if (!dateVal || !timeVal) {
-                    alert('Пожалуйста, выбери дату и время 😊');
-                    return;
-                }
-
-                const placeVal = placeInput.value.trim() || 'не указано';
-                const commentVal = commentInput.value.trim() || '—';
-
-                const dateObj = new Date(dateVal + 'T' + timeVal);
-                const options = { weekday: 'long', day: 'numeric', month: 'long' };
-                const formattedDate = dateObj.toLocaleDateString('ru-RU', options);
-                const formattedTime = timeVal.slice(0, 5);
-
-                modalDate.textContent = formattedDate;
-                modalTime.textContent = formattedTime;
-                modalPlace.textContent = placeVal;
-                modalComment.textContent = commentVal;
-
-                modalOverlay.classList.add('active');
-                document.body.style.overflow = 'hidden';
-                createHearts(35);
-                if (navigator.vibrate) navigator.vibrate(50);
-
-                const formData = new FormData(dateForm);
-                fetch('https://formspree.io/f/mkolyngg', {
-                        method: 'POST',
-                        body: formData,
-                        headers: { 'Accept': 'application/json' }
-                    })
-                    .then(response => {
-                        if (response.ok) {
-                            console.log('✅ Письмо отправлено!');
-                        } else {
-                            console.log('⚠️ Ошибка отправки, но модалка показана.');
-                        }
-                    })
-                    .catch(error => {
-                        console.log('⚠️ Ошибка:', error);
-                    });
-            });
-
-            function closeModal() {
-                modalOverlay.classList.remove('active');
-                document.body.style.overflow = '';
-            }
-
-            closeModalBtn.addEventListener('click', closeModal);
-            modalOverlay.addEventListener('click', function(e) {
-                if (e.target === modalOverlay) closeModal();
-            });
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
-                    closeModal();
-                }
-            });
-
-            const today = new Date().toISOString().split('T')[0];
-            dateInput.setAttribute('min', today);
-
-            console.log('💌 Всё готово! Карточка падает сверху с красивой анимацией.');
-        })();
-    </script>
+      statusDiv.innerHTML = '✅ Спасибо, ' + name + '! Ваш ответ принят. Ждём вас в сланцах и Adidas! ❤️';
+      statusDiv.style.color = '#4d322b';
+    });
+  })();
+</script>
 
 </body>
 </html>
